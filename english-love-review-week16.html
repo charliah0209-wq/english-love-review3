@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>第十六周：阅读理解专项，备注：来自你的小可爱陪练</title>
+  <style>
+    :root {
+      --text: #2c2030;
+      --muted: #7f667d;
+      --pink: #ff6fae;
+      --pink-dark: #cf3f86;
+      --violet: #7565f7;
+      --apricot: #ffc977;
+      --line: rgba(246, 204, 226, .88);
+      --card: rgba(255,255,255,.82);
+      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 5%, rgba(255, 111, 174, .34) 0 16%, transparent 31%),
+        radial-gradient(circle at 92% 10%, rgba(117, 101, 247, .28) 0 15%, transparent 30%),
+        radial-gradient(circle at 52% 92%, rgba(255, 201, 119, .34) 0 16%, transparent 34%),
+        linear-gradient(155deg, #fffaf6 0%, #fff0f8 46%, #f0edff 100%);
+      display: flex;
+      justify-content: center;
+      padding: 18px;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image:
+        linear-gradient(rgba(255,255,255,.8) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.65) 1px, transparent 1px);
+      background-size: 38px 38px;
+      mask-image: radial-gradient(circle at 50% 16%, black, transparent 70%);
+    }
+    button { border: 0; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .phone {
+      position: relative;
+      width: min(430px, 100%);
+      min-height: calc(100vh - 36px);
+      overflow: hidden;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.46));
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: 0 26px 70px rgba(129, 78, 128, .22);
+      backdrop-filter: blur(22px);
+    }
+    .phone::before {
+      content: "";
+      position: absolute;
+      inset: -80px -80px auto auto;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,111,174,.22), transparent 68%);
+      pointer-events: none;
+    }
+    header {
+      position: relative;
+      padding: 24px 22px 18px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.96), rgba(255,255,255,.46)),
+        radial-gradient(circle at 92% 18%, rgba(255,111,174,.28), transparent 34%);
+      border-bottom: 1px solid rgba(255,255,255,.58);
+      overflow: hidden;
+    }
+    header::after {
+      content: "Love review";
+      position: absolute;
+      right: -18px;
+      bottom: 6px;
+      color: rgba(207,63,134,.08);
+      font-size: 42px;
+      font-weight: 950;
+      letter-spacing: -.06em;
+      pointer-events: none;
+    }
+    .kicker {
+      color: var(--pink-dark);
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 950;
+    }
+    h1 {
+      width: min(100%, 360px);
+      margin: 8px 0 10px;
+      font-size: clamp(28px, 7.6vw, 36px);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+    .sub { position: relative; margin: 0; color: var(--muted); line-height: 1.58; font-size: 15px; }
+    main { padding: 0 16px 18px; display: grid; gap: 14px; }
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.92);
+      border-radius: 28px;
+      box-shadow: 0 16px 34px rgba(124,80,108,.13);
+      padding: 18px;
+      backdrop-filter: blur(18px);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255,255,255,.46), transparent 42%);
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .pill {
+      color: var(--pink-dark);
+      background: linear-gradient(135deg, #ffe4f0, #efeaff);
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+    }
+    .bar { height: 11px; border-radius: 999px; background: rgba(241,220,233,.92); overflow: hidden; margin-top: 11px; box-shadow: inset 0 1px 4px rgba(83,52,80,.08); }
+    .bar span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--pink), var(--violet), var(--apricot));
+      transition: width .32s ease;
+    }
+    .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; margin-top: 14px; }
+    .day-dot {
+      min-height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-weight: 950;
+      box-shadow: 0 6px 14px rgba(139,86,118,.06);
+    }
+    .day-dot.done { color: white; background: linear-gradient(135deg, var(--pink), var(--violet)); border-color: transparent; }
+    .day-dot.current { color: var(--pink-dark); outline: 3px solid rgba(255,111,174,.2); background: #fff; }
+    .home-card { background: linear-gradient(155deg, rgba(255,255,255,.9), rgba(255,244,250,.76)); }
+    .home-card h2 { margin-bottom: 8px; }
+    .home-actions { display: grid; gap: 10px; margin-top: 14px; }
+    .home-tip {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fff0f7, #f5f0ff);
+      color: #6c405a;
+      line-height: 1.55;
+      font-size: 14px;
+      border: 1px solid rgba(255,255,255,.72);
+    }
+    .home-tip.show { display: block; }
+    .day-picker {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-top: 14px;
+    }
+    .day-button {
+      min-height: 50px;
+      padding: 11px;
+      border-radius: 17px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 900;
+      text-align: left;
+      box-shadow: 0 8px 18px rgba(139,86,118,.07);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .day-button:active, .option:active, .primary:active, .secondary:active { transform: scale(.985); }
+    .day-button span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 700; line-height: 1.35; }
+    .day-button.done { color: white; background: linear-gradient(135deg, var(--pink), var(--violet)); border-color: transparent; }
+    .day-button.done span { color: rgba(255,255,255,.82); }
+    .day-button.current { color: var(--pink-dark); outline: 3px solid rgba(255,111,174,.18); border-color: rgba(255,111,174,.42); }
+    .chat { display: flex; flex-direction: column; gap: 10px; }
+    .bubble {
+      max-width: 88%;
+      padding: 12px 14px;
+      border-radius: 20px;
+      line-height: 1.55;
+      font-size: 15px;
+      white-space: pre-line;
+      animation: floatIn .25s ease both;
+      box-shadow: 0 10px 20px rgba(139,86,118,.08);
+    }
+    .bubble.me {
+      align-self: flex-end;
+      color: white;
+      background: linear-gradient(135deg, var(--pink), var(--violet));
+      border-bottom-right-radius: 8px;
+    }
+    .bubble.her { align-self: flex-start; background: white; border: 1px solid var(--line); border-bottom-left-radius: 8px; }
+    @keyframes floatIn { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    h2 { margin: 0 0 5px; font-size: 22px; letter-spacing: -.02em; }
+    .tiny { margin: 0; color: var(--muted); line-height: 1.5; font-size: 13px; }
+    .lesson-head { align-items: flex-start; margin-bottom: 12px; }
+    .q-count { margin: 10px 0 0; color: var(--muted); font-weight: 900; font-size: 14px; }
+    .passage { line-height: 1.65; padding: 12px; background: #f8f3fb; border-radius: 12px; }
+    .question { margin: 10px 0 12px; line-height: 1.62; color: #5d425f; font-weight: 850; }
+    .options { display: grid; gap: 10px; }
+    .option {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.95);
+      color: var(--text);
+      border: 1px solid var(--line);
+      box-shadow: 0 9px 18px rgba(139,86,118,.08);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .option:hover, .day-button:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(139,86,118,.12); }
+    .option.correct { border-color: rgba(33,168,120,.55); background: #effcf7; color: #106947; }
+    .option.wrong { border-color: rgba(228,90,104,.5); background: #fff1f3; color: #923340; }
+    .feedback, .note {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 20px;
+      line-height: 1.6;
+    }
+    .feedback { background: linear-gradient(135deg, #fff0f7, #f7f1ff); color: #6c405a; }
+    .note { background: #fffaf0; border: 1px dashed #efbd72; color: #755321; }
+    .show { display: block; }
+    .primary, .secondary {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 14px;
+      border-radius: 18px;
+      font-weight: 950;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .primary { color: white; background: linear-gradient(135deg, #302431, var(--violet) 58%, var(--pink)); box-shadow: 0 16px 28px rgba(117,101,247,.24); }
+    .secondary { color: var(--pink-dark); background: linear-gradient(135deg, #ffe4f0, #f3efff); border: 1px solid rgba(255,255,255,.72); }
+    .primary:hover, .secondary:hover { transform: translateY(-1px); }
+    .score { margin: 12px 0 0; color: var(--muted); line-height: 1.5; font-size: 14px; }
+    .mistake-box {
+      display: none;
+      background: linear-gradient(155deg, #fffaf0, #fff5df);
+      border: 1px dashed #efbd72;
+    }
+    .mistake-box.show { display: block; }
+    .mistake-list { display: grid; gap: 10px; margin-top: 12px; }
+    .mistake-item {
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid #f1d8a7;
+      line-height: 1.55;
+      color: #755321;
+      font-size: 14px;
+      box-shadow: 0 8px 16px rgba(117,83,33,.07);
+    }
+    .mistake-item strong { color: #5f3f13; }
+    .certificate {
+      display: none;
+      text-align: center;
+      background: linear-gradient(155deg, #fff8e8, #ffeaf5);
+      border: 1px solid #f1c98d;
+    }
+    .certificate.show { display: block; }
+    .seal {
+      width: 74px;
+      height: 74px;
+      margin: 4px auto 12px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: linear-gradient(135deg, #f4b84f, #ff6fae, #7565f7);
+      font-size: 28px;
+      font-weight: 950;
+      box-shadow: 0 14px 30px rgba(255,111,174,.24);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <section class="phone" aria-label="第十六周英语小复习手机网页App">
+    <header>
+      <div class="kicker">Week 16 · Reading Practice</div>
+      <h1>第十六周：阅读理解专项</h1>
+      <p class="sub">备注：来自你的小可爱陪练</p>
+      <p class="sub">每天读一篇英文短文，做 5 题。先找原文证据，再选答案。可以随时暂停，下次用同一个浏览器接着做。</p>
+    </header>
+    <main>
+      <section class="card" aria-label="学习进度">
+        <div class="row">
+          <strong id="progressText">第 1 / 7 天</strong>
+          <span class="pill" id="statusPill">今日待完成</span>
+        </div>
+        <div class="bar"><span id="progressBar"></span></div>
+        <div class="days" id="days"></div>
+      </section>
+      <section class="card home-card" id="homeCard" aria-label="分段学习入口">
+        <h2>今天想怎么复习？</h2>
+        <p class="tiny" id="homeSummary">已经帮你保存进度，下次打开可以继续。</p>
+        <div class="home-actions">
+          <button class="primary" id="continueButton">继续上次的小复习</button>
+          <button class="secondary" id="miniSessionButton">今天先做 5 题</button>
+          <button class="secondary" id="mistakeHomeButton">看看错题小本本</button>
+        </div>
+        <div class="home-tip" id="homeTip"></div>
+        <div class="day-picker" id="dayPicker" aria-label="选择某一天练习"></div>
+      </section>
+      <section class="card chat" id="chat" aria-label="日常对话"></section>
+      <section class="card" id="lessonCard" aria-label="今日小题">
+        <div class="row lesson-head">
+          <div>
+            <h2 id="lessonTitle">Day 1</h2>
+            <p class="tiny" id="lessonPoint"></p>
+          </div>
+          <span class="pill" id="lessonTag">新题</span>
+        </div>
+        <p class="q-count" id="qCount"></p>
+        <p class="passage" id="passage" lang="en"></p>
+        <p class="question" id="question"></p>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback"></div>
+        <div class="note" id="note"></div>
+        <p class="score" id="scoreLine"></p>
+        <button class="primary" id="nextButton" hidden>下一题</button>
+        <button class="secondary" id="pauseButton">今天先到这里</button>
+      </section>
+      <section class="card mistake-box" id="mistakeBox" aria-label="错题小本本">
+        <div class="row lesson-head">
+          <div>
+            <h2>错题小本本</h2>
+            <p class="tiny">错题不是黑历史，是下次见面会认出来的老熟人。</p>
+          </div>
+          <span class="pill" id="mistakeCount">0 题</span>
+        </div>
+        <div class="mistake-list" id="mistakeList"></div>
+        <button class="secondary" id="clearMistakesButton">清空错题小本本</button>
+      </section>
+      <section class="card certificate" id="certificate" aria-label="第十六周毕业证书">
+        <div class="seal">W16</div>
+        <h2>第十六周阅读专项完成</h2>
+        <p>七篇读完啦。过两天打开错题小本本，先试着找证据，再看解析。</p>
+        <p><strong>One passage at a time. Look how far you've come.</strong></p>
+        <button class="secondary" id="resetButton">从第1天重新开始</button>
+      </section>
+    </main>
+  </section>
+  <script>
+    const lessons = [
+  {
+    "title": "细节定位",
+    "point": "先圈时间、对象和限制条件。",
+    "note": "看到 only、after、at least 时，把这些限定词和对象一起圈出来。",
+    "passage": "The repair centre opens on the first Saturday of each month, from 10 a.m. to 2 p.m. Visitors can bring one small household item. Volunteers will show them how to make simple repairs, but they cannot accept large appliances or items that use gas. Booking is free and must be made by Thursday evening. If a visitor cannot attend, the centre asks them to cancel online so that someone on the waiting list can take their place. Spare parts, when needed, are charged separately.",
+    "tag": "阅读专项",
+    "chat": [
+      [
+        "her",
+        "今天练细节定位？"
+      ],
+      [
+        "me",
+        "你知道我做定位题为什么快吗？因为人群里第一眼就找得到你。"
+      ]
+    ],
+    "questions": [
+      {
+        "q": "When does the centre open?",
+        "options": [
+          "Every Saturday afternoon",
+          "On the first Saturday of each month",
+          "On the last Thursday of the month"
+        ],
+        "answer": 1,
+        "ok": "首句的 first Saturday of each month 限定了开放频率。",
+        "no": "正确答案：On the first Saturday of each month。 首句的 first Saturday of each month 限定了开放频率。"
+      },
+      {
+        "q": "What can a visitor bring?",
+        "options": [
+          "Two small household items",
+          "One appliance that uses gas",
+          "One small household item"
+        ],
+        "answer": 2,
+        "ok": "原文限定 one small household item，并排除了燃气用品。",
+        "no": "正确答案：One small household item。 原文限定 one small household item，并排除了燃气用品。"
+      },
+      {
+        "q": "What is the deadline for booking?",
+        "options": [
+          "Thursday evening",
+          "Saturday at 10 a.m.",
+          "Thursday morning"
+        ],
+        "answer": 0,
+        "ok": "must be made by Thursday evening 指最迟周四晚上预约。",
+        "no": "正确答案：Thursday evening。 must be made by Thursday evening 指最迟周四晚上预约。"
+      },
+      {
+        "q": "Why are visitors asked to cancel online if they cannot attend?",
+        "options": [
+          "To get a refund on spare parts",
+          "To free up a place for another person",
+          "To change the centre’s opening hours"
+        ],
+        "answer": 1,
+        "ok": "so that 后给出目的，让候补名单上的人补位。",
+        "no": "正确答案：To free up a place for another person。 so that 后给出目的，让候补名单上的人补位。"
+      },
+      {
+        "q": "Which of the following may cost money?",
+        "options": [
+          "Replacement parts",
+          "Making a booking",
+          "Joining the waiting list"
+        ],
+        "answer": 0,
+        "ok": "charged separately 对应另收费，此处指 spare parts。",
+        "no": "正确答案：Replacement parts。 charged separately 对应另收费，此处指 spare parts。"
+      }
+    ]
+  },
+  {
+    "title": "同义替换",
+    "point": "用自己的话复述证据句，再对照选项。",
+    "note": "把原文和选项里意义相当的词组配对，尤其留意选项是否偷换对象或范围。",
+    "passage": "A town library once lent only books and films. Last spring it began lending tools such as drills and ladders. The aim was to help residents avoid buying equipment they would seldom use. Demand was higher than the staff had predicted, so the library shortened the loan period from two weeks to one. It did not add more tools at first. Instead, it asked users to return items promptly and published a guide on how to use each item safely. After three months, staff reported that fewer borrowers needed help getting started.",
+    "tag": "阅读专项",
+    "chat": [
+      [
+        "her",
+        "今天练同义替换？"
+      ],
+      [
+        "me",
+        "今天练同义替换。想你换成英文是 I miss you，换回中文还是想你。"
+      ]
+    ],
+    "questions": [
+      {
+        "q": "What was the purpose of lending tools?",
+        "options": [
+          "To save people from buying rarely used equipment",
+          "To encourage residents to buy their own tools",
+          "To replace books with household goods"
+        ],
+        "answer": 0,
+        "ok": "seldom use 对应 rarely used，avoid buying 对应 save people from buying。",
+        "no": "正确答案：To save people from buying rarely used equipment。 seldom use 对应 rarely used，avoid buying 对应 save people from buying。"
+      },
+      {
+        "q": "How did actual demand compare with expectations?",
+        "options": [
+          "It fell below them",
+          "It matched them closely",
+          "It exceeded them"
+        ],
+        "answer": 2,
+        "ok": "higher than predicted 对应 exceeded expectations。",
+        "no": "正确答案：It exceeded them。 higher than predicted 对应 exceeded expectations。"
+      },
+      {
+        "q": "What changed when many people wanted to borrow tools?",
+        "options": [
+          "The library doubled its stock immediately",
+          "The time borrowers could keep a tool became shorter",
+          "Tools could only be used inside the library"
+        ],
+        "answer": 1,
+        "ok": "shortened the loan period 意为缩短借用期限。",
+        "no": "正确答案：The time borrowers could keep a tool became shorter。 shortened the loan period 意为缩短借用期限。"
+      },
+      {
+        "q": "In the passage, returning items 'promptly' means returning them _____.",
+        "options": [
+          "in person",
+          "without checking them",
+          "without delay"
+        ],
+        "answer": 2,
+        "ok": "promptly 对应 without delay，即及时归还。",
+        "no": "正确答案：without delay。 promptly 对应 without delay，即及时归还。"
+      },
+      {
+        "q": "What does the final sentence say?",
+        "options": [
+          "More users asked for guidance",
+          "Fewer users needed initial assistance",
+          "All borrowers stopped reading the guide"
+        ],
+        "answer": 1,
+        "ok": "needed help getting started 对应 needed initial assistance。",
+        "no": "正确答案：Fewer users needed initial assistance。 needed help getting started 对应 needed initial assistance。"
+      }
+    ]
+  },
+  {
+    "title": "推断边界",
+    "point": "从证据多走一步，检查选项有没有把话说满。",
+    "note": "推断时优先保留原文范围。留意选项中的 all、always、proved 等绝对表达。",
+    "passage": "A community theatre offered a ten-minute introduction before four performances of a play. The introduction explained the setting and introduced the main characters without revealing the ending. Visitors chose whether to attend it. In a survey after the show, first-time visitors who heard the introduction were more likely to say that they had followed the story easily. Regular visitors reported similar levels of understanding whether or not they attended. The theatre plans to repeat the trial and record how familiar each visitor is with the play beforehand.",
+    "tag": "阅读专项",
+    "chat": [
+      [
+        "her",
+        "今天练推断边界？"
+      ],
+      [
+        "me",
+        "做推断题要有根据。至于我为什么又来陪你，线索就在‘又’字里。"
+      ]
+    ],
+    "questions": [
+      {
+        "q": "Which audience might benefit most from the introduction?",
+        "options": [
+          "Regular visitors exclusively",
+          "People who already know the ending",
+          "People new to the theatre"
+        ],
+        "answer": 2,
+        "ok": "首次来访且听过导赏的人更常表示能跟上剧情，支持 might benefit。",
+        "no": "正确答案：People new to the theatre。 首次来访且听过导赏的人更常表示能跟上剧情，支持 might benefit。"
+      },
+      {
+        "q": "Why is it difficult to say the introduction caused the difference?",
+        "options": [
+          "The staff gave away the ending",
+          "Visitors decided for themselves whether to attend",
+          "Only actors answered the survey"
+        ],
+        "answer": 1,
+        "ok": "自行选择意味着两组观众原先可能就有差异，因果关系仍待验证。",
+        "no": "正确答案：Visitors decided for themselves whether to attend。 自行选择意味着两组观众原先可能就有差异，因果关系仍待验证。"
+      },
+      {
+        "q": "What can be inferred about regular visitors?",
+        "options": [
+          "Their reported understanding was similar in both groups",
+          "They were required to attend the introduction",
+          "They all understood the entire play"
+        ],
+        "answer": 0,
+        "ok": "reported similar levels 只说明两组自评接近。",
+        "no": "正确答案：Their reported understanding was similar in both groups。 reported similar levels 只说明两组自评接近。"
+      },
+      {
+        "q": "Why will the theatre record prior familiarity with the play?",
+        "options": [
+          "To reveal the ending before the show",
+          "To stop familiar visitors from seeing the play",
+          "To see whether it may help explain differences"
+        ],
+        "answer": 2,
+        "ok": "事先熟悉剧情可能影响理解程度，记录它有助于解释差异。",
+        "no": "正确答案：To see whether it may help explain differences。 事先熟悉剧情可能影响理解程度，记录它有助于解释差异。"
+      },
+      {
+        "q": "Which claim goes beyond the evidence?",
+        "options": [
+          "The introduction improves understanding for every visitor",
+          "The survey asked visitors about understanding",
+          "Visitors were free to skip the introduction"
+        ],
+        "answer": 0,
+        "ok": "every visitor 把部分观众的自报差异扩大成了普遍的因果结论。",
+        "no": "正确答案：The introduction improves understanding for every visitor。 every visitor 把部分观众的自报差异扩大成了普遍的因果结论。"
+      }
+    ]
+  },
+  {
+    "title": "主旨与结构",
+    "point": "每段用几个字写下段意，再看哪项能覆盖全文。",
+    "note": "主旨题看全文；结构题看某个例子在前后文中承担什么作用。",
+    "passage": "Office teams often keep old project files in case they are useful later. Over time, however, storing every draft may make it harder to find the final version. One company tested a simple rule: keep the approved version in the shared folder and move earlier drafts to a labelled archive. Search time fell, but new staff sometimes missed useful decisions recorded in drafts. The company then added a short decision log beside each final version. Its experience suggests that a tidy folder works best when people can still find the reasons behind important choices.",
+    "tag": "阅读专项",
+    "chat": [
+      [
+        "her",
+        "今天练主旨与结构？"
+      ],
+      [
+        "me",
+        "你问我主旨怎么找？这一段写东写西，最后还是绕回你。"
+      ]
+    ],
+    "questions": [
+      {
+        "q": "What is the main idea?",
+        "options": [
+          "Teams should delete every previous draft",
+          "Good file organisation preserves access to key decisions",
+          "New staff should avoid shared folders"
+        ],
+        "answer": 1,
+        "ok": "全文先讲查找效率，再讲决策来龙去脉，正确项兼顾两者。",
+        "no": "正确答案：Good file organisation preserves access to key decisions。 全文先讲查找效率，再讲决策来龙去脉，正确项兼顾两者。"
+      },
+      {
+        "q": "What problem does the opening describe?",
+        "options": [
+          "Final versions can be hard to find among many drafts",
+          "Teams cannot save project files",
+          "All drafts are removed too quickly"
+        ],
+        "answer": 0,
+        "ok": "前两句引出保留所有草稿带来的查找问题。",
+        "no": "正确答案：Final versions can be hard to find among many drafts。 前两句引出保留所有草稿带来的查找问题。"
+      },
+      {
+        "q": "Why does the author describe the company’s test?",
+        "options": [
+          "To prove archives always fail",
+          "To explain how to hire new staff",
+          "To show a solution and a drawback found in practice"
+        ],
+        "answer": 2,
+        "ok": "测试缩短了查找时间，也让部分决策信息更难找到。",
+        "no": "正确答案：To show a solution and a drawback found in practice。 测试缩短了查找时间，也让部分决策信息更难找到。"
+      },
+      {
+        "q": "What is the role of the decision log?",
+        "options": [
+          "It tracks how much time employees spend searching",
+          "It keeps the reasons for important choices easy to find",
+          "It records who moved files to the archive"
+        ],
+        "answer": 1,
+        "ok": "末句点明需要找得到重要选择背后的理由。",
+        "no": "正确答案：It keeps the reasons for important choices easy to find。 末句点明需要找得到重要选择背后的理由。"
+      },
+      {
+        "q": "What would be the best title?",
+        "options": [
+          "Why Older Drafts Should Stay on Every Desk",
+          "Training Staff to Write Faster",
+          "Organising Files Without Losing the Reasons"
+        ],
+        "answer": 2,
+        "ok": "标题需要包含整理文件和保留决策理由两个要点。",
+        "no": "正确答案：Organising Files Without Losing the Reasons。 标题需要包含整理文件和保留决策理由两个要点。"
+      }
+    ]
+  },
+  {
+    "title": "词义与指代",
+    "point": "用上下文给陌生词换个说法，再把代词换回事物。",
+    "note": "遇到不认识的词，先找例子、转折或定义。词根联想卡：reusable = re-（再次）+ use（使用）+ -able（可以）。",
+    "passage": "A market introduced a reusable box scheme. Shoppers paid a small deposit when they took a box and got it back when they returned the empty box. For several weeks, uptake was slow. Some shoppers did not know that boxes could be returned to any stall in the scheme. The organisers printed this rule on the lids and added a shared return point by the exit. Within a month, more shoppers used the boxes, and the stall owners were glad that they no longer had to explain the return rule as often.",
+    "tag": "阅读专项",
+    "chat": [
+      [
+        "her",
+        "今天练词义与指代？"
+      ],
+      [
+        "me",
+        "今天练代词指代。别的要往前找，‘我想见你’里的你不用找。"
+      ]
+    ],
+    "questions": [
+      {
+        "q": "In 'got it back', what does 'it' refer to?",
+        "options": [
+          "The deposit",
+          "The empty box",
+          "The lid"
+        ],
+        "answer": 0,
+        "ok": "付出再收回的是押金 deposit，空盒是归还给市场的。",
+        "no": "正确答案：The deposit。 付出再收回的是押金 deposit，空盒是归还给市场的。"
+      },
+      {
+        "q": "What does 'uptake' most nearly mean?",
+        "options": [
+          "People carrying heavy boxes",
+          "Stalls raising their prices",
+          "People starting to use the scheme"
+        ],
+        "answer": 2,
+        "ok": "前面介绍计划，后面说更多人使用盒子，所以 uptake 指参与使用。",
+        "no": "正确答案：People starting to use the scheme。 前面介绍计划，后面说更多人使用盒子，所以 uptake 指参与使用。"
+      },
+      {
+        "q": "What does 'this rule' refer to?",
+        "options": [
+          "Shoppers may keep the boxes forever",
+          "Boxes can be returned to any participating stall",
+          "Every stall must close at the same time"
+        ],
+        "answer": 1,
+        "ok": "this rule 指向紧挨着的上一句，any stall in the scheme。",
+        "no": "正确答案：Boxes can be returned to any participating stall。 this rule 指向紧挨着的上一句，any stall in the scheme。"
+      },
+      {
+        "q": "Who does 'they' refer to in the final sentence?",
+        "options": [
+          "The stall owners",
+          "The shoppers",
+          "The organisers"
+        ],
+        "answer": 0,
+        "ok": "the stall owners were glad that they... 中 they 指摊主。",
+        "no": "正确答案：The stall owners。 the stall owners were glad that they... 中 they 指摊主。"
+      },
+      {
+        "q": "What does 'reusable' mean here?",
+        "options": [
+          "Able to be used only once",
+          "Available for sale only",
+          "Able to be used again"
+        ],
+        "answer": 2,
+        "ok": "空盒能够退回供再次使用，re- 也提示“再次”。",
+        "no": "正确答案：Able to be used again。 空盒能够退回供再次使用，re- 也提示“再次”。"
+      }
+    ]
+  },
+  {
+    "title": "作者态度",
+    "point": "把作者、受访者和反对者的观点分开。",
+    "note": "遇到 could、yet、a sensible next step，判断作者支持到了哪一步。",
+    "passage": "Some residents want the council to turn an unused car park into a public garden. The idea has appeal: the area has few places to sit outdoors, and the site is close to several bus stops. Yet a permanent garden would be expensive to build, and no one knows how often it would be used in winter. A sensible next step would be to set out temporary seats and plants for six months. The council could then count visits and ask nearby businesses how the space affected them before committing to a permanent design.",
+    "tag": "阅读专项",
+    "chat": [
+      [
+        "her",
+        "今天练作者态度？"
+      ],
+      [
+        "me",
+        "作者态度要看措辞。我的比较好辨认，写在每天那句土话里。"
+      ]
+    ],
+    "questions": [
+      {
+        "q": "What is the author’s attitude to the garden proposal?",
+        "options": [
+          "Completely opposed",
+          "Unreservedly enthusiastic",
+          "Interested but cautious"
+        ],
+        "answer": 2,
+        "ok": "idea has appeal 是肯定，Yet 后提出成本和使用情况的不确定性。",
+        "no": "正确答案：Interested but cautious。 idea has appeal 是肯定，Yet 后提出成本和使用情况的不确定性。"
+      },
+      {
+        "q": "Who initially proposes turning the car park into a garden?",
+        "options": [
+          "Nearby businesses",
+          "Some residents",
+          "Bus drivers"
+        ],
+        "answer": 1,
+        "ok": "首句明确写 Some residents want...。",
+        "no": "正确答案：Some residents。 首句明确写 Some residents want...。"
+      },
+      {
+        "q": "Which concern does the author raise?",
+        "options": [
+          "The site cannot be reached by bus",
+          "Temporary plants are not available",
+          "Winter use is uncertain"
+        ],
+        "answer": 2,
+        "ok": "no one knows how often it would be used in winter 直接给出担忧。",
+        "no": "正确答案：Winter use is uncertain。 no one knows how often it would be used in winter 直接给出担忧。"
+      },
+      {
+        "q": "What would the author do first?",
+        "options": [
+          "Test a temporary version",
+          "Approve a permanent design",
+          "Sell the car park"
+        ],
+        "answer": 0,
+        "ok": "a sensible next step 后给出为期六个月的临时试用。",
+        "no": "正确答案：Test a temporary version。 a sensible next step 后给出为期六个月的临时试用。"
+      },
+      {
+        "q": "Why does the author suggest counting visits?",
+        "options": [
+          "To charge every visitor",
+          "To inform the decision about a permanent garden",
+          "To decide which bus stops should close"
+        ],
+        "answer": 1,
+        "ok": "before committing 表明收集使用数据是为永久方案决策提供依据。",
+        "no": "正确答案：To inform the decision about a permanent garden。 before committing 表明收集使用数据是为永久方案决策提供依据。"
+      }
+    ]
+  },
+  {
+    "title": "混合小测",
+    "point": "自己计时，做完逐题指出原文依据。",
+    "note": "做完记录正确率和耗时。过两天遮住解析，重找一次证据。",
+    "passage": "A college offered students a choice between collecting printed feedback and receiving the same comments online. Most chose the online option because they could read it as soon as it was released. However, interviews showed that some students skimmed digital comments and forgot to act on them. The following term, tutors asked each student to write one change they would make on their next assignment. The number of students who used the feedback increased in both groups. The tutors concluded that making a plan may matter more than the format in which comments arrive.",
+    "tag": "阅读专项",
+    "chat": [
+      [
+        "her",
+        "今天练混合小测？"
+      ],
+      [
+        "me",
+        "最后一篇读完就收工。要是今天只能记住一句英文，就记 Take your time，我等你。"
+      ]
+    ],
+    "questions": [
+      {
+        "q": "Why did most students choose online feedback?",
+        "options": [
+          "They could read it immediately after release",
+          "They received more detailed comments",
+          "Printed comments were unavailable"
+        ],
+        "answer": 0,
+        "ok": "because 后明确给出原因，同样的反馈能更快看到。",
+        "no": "正确答案：They could read it immediately after release。 because 后明确给出原因，同样的反馈能更快看到。"
+      },
+      {
+        "q": "In this passage, 'skimmed' most nearly means _____.",
+        "options": [
+          "copied the comments by hand",
+          "read quickly without much attention to detail",
+          "read the same sentence several times"
+        ],
+        "answer": 1,
+        "ok": "后面说忘了采取行动，skimmed 在此指匆匆略读。",
+        "no": "正确答案：read quickly without much attention to detail。 后面说忘了采取行动，skimmed 在此指匆匆略读。"
+      },
+      {
+        "q": "What did tutors ask students to do the following term?",
+        "options": [
+          "Write down one change for their next assignment",
+          "Stop choosing printed feedback",
+          "Rewrite every comment they received"
+        ],
+        "answer": 0,
+        "ok": "write one change they would make 是原文的明确要求。",
+        "no": "正确答案：Write down one change for their next assignment。 write one change they would make 是原文的明确要求。"
+      },
+      {
+        "q": "Which inference is best supported?",
+        "options": [
+          "Only online feedback can improve assignments",
+          "Receiving feedback later is always better",
+          "Planning a change may help students use feedback"
+        ],
+        "answer": 2,
+        "ok": "两组采取计划后使用反馈的人数都上升，支持 may help。",
+        "no": "正确答案：Planning a change may help students use feedback。 两组采取计划后使用反馈的人数都上升，支持 may help。"
+      },
+      {
+        "q": "Which title best covers the passage?",
+        "options": [
+          "Making All Feedback Digital",
+          "Turning Feedback Into Action",
+          "Why Colleges Should Stop Giving Feedback"
+        ],
+        "answer": 1,
+        "ok": "文章重点从接收形式转向怎样落实反馈。",
+        "no": "正确答案：Turning Feedback Into Action。 文章重点从接收形式转向怎样落实反馈。"
+      }
+    ]
+  }
+];
+
+    const storageKey = "tinyEnglishLoveReviewWeek16Progress";
+    let dayIndex = Number(localStorage.getItem(storageKey + ":day") || "0");
+    let questionIndex = Number(localStorage.getItem(storageKey + ":question") || "0");
+    let score = Number(localStorage.getItem(storageKey + ":score") || "0");
+    let mistakes = [];
+    try {
+      mistakes = JSON.parse(localStorage.getItem(storageKey + ":mistakes") || "[]");
+    } catch {
+      mistakes = [];
+    }
+    dayIndex = Number.isFinite(dayIndex) ? Math.max(0, Math.min(dayIndex, lessons.length)) : 0;
+    questionIndex = Number.isFinite(questionIndex) ? Math.max(0, questionIndex) : 0;
+    if (dayIndex < lessons.length && questionIndex >= lessons[dayIndex].questions.length) questionIndex = 0;
+    score = Number.isFinite(score) ? Math.max(0, score) : 0;
+    let answered = false;
+    let selection = Number(localStorage.getItem(storageKey + ":selection") ?? "-1");
+
+    const daysEl = document.querySelector("#days");
+    const progressText = document.querySelector("#progressText");
+    const progressBar = document.querySelector("#progressBar");
+    const statusPill = document.querySelector("#statusPill");
+    const homeCard = document.querySelector("#homeCard");
+    const homeSummary = document.querySelector("#homeSummary");
+    const homeTip = document.querySelector("#homeTip");
+    const continueButton = document.querySelector("#continueButton");
+    const miniSessionButton = document.querySelector("#miniSessionButton");
+    const mistakeHomeButton = document.querySelector("#mistakeHomeButton");
+    const dayPicker = document.querySelector("#dayPicker");
+    const chatEl = document.querySelector("#chat");
+    const lessonCard = document.querySelector("#lessonCard");
+    const lessonTitle = document.querySelector("#lessonTitle");
+    const lessonPoint = document.querySelector("#lessonPoint");
+    const lessonTag = document.querySelector("#lessonTag");
+    const qCount = document.querySelector("#qCount");
+    const question = document.querySelector("#question");
+    const optionsEl = document.querySelector("#options");
+    const feedback = document.querySelector("#feedback");
+    const note = document.querySelector("#note");
+    const scoreLine = document.querySelector("#scoreLine");
+    const nextButton = document.querySelector("#nextButton");
+    const pauseButton = document.querySelector("#pauseButton");
+    const mistakeBox = document.querySelector("#mistakeBox");
+    const mistakeCount = document.querySelector("#mistakeCount");
+    const mistakeList = document.querySelector("#mistakeList");
+    const clearMistakesButton = document.querySelector("#clearMistakesButton");
+    const certificate = document.querySelector("#certificate");
+    const resetButton = document.querySelector("#resetButton");
+    let sessionLimit = 0;
+    let sessionAnswered = 0;
+
+    function totalQuestionsBefore(day) {
+      return lessons.slice(0, day).reduce((sum, lesson) => sum + lesson.questions.length, 0);
+    }
+    function totalQuestions() {
+      return lessons.reduce((sum, lesson) => sum + lesson.questions.length, 0);
+    }
+    function save() {
+      localStorage.setItem(storageKey + ":day", String(dayIndex));
+      localStorage.setItem(storageKey + ":question", String(questionIndex));
+      localStorage.setItem(storageKey + ":score", String(score));
+      localStorage.setItem(storageKey + ":selection", String(selection));
+      localStorage.setItem(storageKey + ":mistakes", JSON.stringify(mistakes));
+    }
+    function renderMistakes() {
+      mistakeCount.textContent = `${mistakes.length} 题`;
+      mistakeBox.classList.toggle("show", mistakes.length > 0);
+      mistakeList.innerHTML = "";
+      const recentMistakes = mistakes.slice().reverse();
+      recentMistakes.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "mistake-item";
+        row.innerHTML = `
+          <strong>${item.day}｜${item.title}</strong><br>
+          ${item.question}<br>
+          你选：${item.chosen}<br>
+          正确：${item.correct}<br>
+          ${item.tip}
+        `;
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "查看短文原文";
+        const passage = document.createElement("p");
+        passage.lang = "en";
+        passage.textContent = lessons[Number(item.key.split("-")[0])]?.passage || "";
+        details.append(summary, passage);
+        row.appendChild(details);
+        mistakeList.appendChild(row);
+      });
+    }
+    function renderDays() {
+      daysEl.innerHTML = "";
+      lessons.forEach((_, index) => {
+        const day = document.createElement("div");
+        day.className = "day-dot";
+        if (index < dayIndex) day.classList.add("done");
+        if (index === dayIndex && dayIndex < lessons.length) day.classList.add("current");
+        day.textContent = index + 1;
+        daysEl.appendChild(day);
+      });
+    }
+    function updateProgress() {
+      const doneQuestions = dayIndex >= lessons.length ? totalQuestions() : totalQuestionsBefore(dayIndex) + questionIndex;
+      progressBar.style.width = `${Math.round(doneQuestions / totalQuestions() * 100)}%`;
+      progressText.textContent = dayIndex >= lessons.length ? "第十六周完成" : `第 ${dayIndex + 1} / 7 天`;
+      statusPill.textContent = dayIndex >= lessons.length ? "已毕业" : "已保存进度";
+      return doneQuestions;
+    }
+    function renderDayPicker() {
+      dayPicker.innerHTML = "";
+      lessons.forEach((lesson, index) => {
+        const button = document.createElement("button");
+        button.className = "day-button";
+        if (index < dayIndex) button.classList.add("done");
+        if (index === dayIndex && dayIndex < lessons.length) button.classList.add("current");
+        const state = index < dayIndex ? "已完成" : index === dayIndex ? "从这里继续" : "未解锁";
+        button.innerHTML = `Day ${index + 1}<span>${lesson.title}｜${lesson.questions.length} 题｜${state}</span>`;
+        button.addEventListener("click", () => {
+          if (dayIndex >= lessons.length) {
+            showHome("这一周已经完成啦。想重刷的话，可以点证书里的重新开始。");
+            return;
+          }
+          if (index < dayIndex) {
+            showHome(`Day ${index + 1} 已经完成啦。想回看薄弱点，可以先看错题小本本。`);
+            return;
+          }
+          if (index > dayIndex) {
+            showHome(`先把 Day ${dayIndex + 1} 做完，再解锁 Day ${index + 1}。我会帮你把节奏守住。`);
+            return;
+          }
+          startQuiz(0);
+        });
+        dayPicker.appendChild(button);
+      });
+    }
+    function showHome(message = "") {
+      sessionLimit = 0;
+      sessionAnswered = 0;
+      answered = false;
+      renderDays();
+      renderMistakes();
+      renderDayPicker();
+      homeCard.style.display = "";
+      if (dayIndex >= lessons.length) {
+        chatEl.style.display = "none";
+        lessonCard.style.display = "none";
+        certificate.classList.add("show");
+      } else {
+        certificate.classList.remove("show");
+        render(true);
+        homeCard.style.display = "";
+      }
+      const doneQuestions = updateProgress();
+      homeSummary.textContent = dayIndex >= lessons.length
+        ? `第十六周阅读专项已经完成啦：本周答对 ${score} / ${totalQuestions()} 题。`
+        : `下面已经显示当前题目。现在停在 Day ${dayIndex + 1}，第 ${questionIndex + 1} 题，本周已完成 ${doneQuestions} / ${totalQuestions()} 题。`;
+      homeTip.textContent = message || "不用一次性做完。今天学一点，明天还能从这里接着来。";
+      homeTip.classList.add("show");
+      continueButton.textContent = dayIndex >= lessons.length ? "本周已完成，看看证书" : questionIndex === 0 && dayIndex === 0 ? "开始第 1 题" : "继续上次的小复习";
+      miniSessionButton.hidden = dayIndex >= lessons.length;
+      document.querySelector(".phone").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function startQuiz(limit) {
+      if (dayIndex >= lessons.length) {
+        showHome("这一周已经完成啦。想重刷的话，可以点证书里的重新开始。");
+        return;
+      }
+      sessionLimit = limit;
+      sessionAnswered = 0;
+      homeCard.style.display = "none";
+      render();
+    }
+    function render(keepHome = false) {
+      answered = false;
+      renderDays();
+      renderMistakes();
+      const doneQuestions = updateProgress();
+      if (dayIndex < lessons.length) statusPill.textContent = sessionLimit ? `轻量 ${sessionLimit} 题` : "今日待完成";
+      if (!keepHome) homeCard.style.display = "none";
+
+      if (dayIndex >= lessons.length) {
+        lessonCard.style.display = "none";
+        chatEl.style.display = "none";
+        certificate.classList.add("show");
+        return;
+      }
+
+      const lesson = lessons[dayIndex];
+      if (questionIndex >= lesson.questions.length) {
+        dayIndex += 1;
+        questionIndex = 0;
+        save();
+        render();
+        return;
+      }
+
+      const current = lesson.questions[questionIndex];
+      lessonCard.style.display = "";
+      chatEl.style.display = "";
+      certificate.classList.remove("show");
+      lessonTitle.textContent = `Day ${dayIndex + 1}｜${lesson.title}`;
+      lessonPoint.textContent = lesson.point;
+      lessonTag.textContent = lesson.tag;
+      qCount.textContent = `今日第 ${questionIndex + 1} / ${lesson.questions.length} 题`;
+      document.querySelector("#passage").textContent = lesson.passage;
+      question.textContent = current.q;
+      feedback.className = "feedback";
+      feedback.textContent = "";
+      note.className = "note";
+      note.textContent = lesson.note;
+      nextButton.hidden = true;
+      nextButton.textContent = questionIndex === lesson.questions.length - 1 ? "完成今天的小复习" : "下一题";
+      scoreLine.textContent = `本周目前答对 ${score} / ${doneQuestions} 题`;
+
+      chatEl.innerHTML = "";
+      lesson.chat.forEach(([who, text], index) => {
+        const bubble = document.createElement("div");
+        bubble.className = `bubble ${who}`;
+        bubble.style.animationDelay = `${index * .08}s`;
+        bubble.textContent = text;
+        chatEl.appendChild(bubble);
+      });
+
+      optionsEl.innerHTML = "";
+      current.options.forEach((text, index) => {
+        const option = document.createElement("button");
+        option.className = "option";
+        option.textContent = `${String.fromCharCode(65 + index)}. ${text}`;
+        option.addEventListener("click", () => choose(index));
+        optionsEl.appendChild(option);
+      });
+      if (Number.isInteger(selection) && current.options[selection] !== undefined) choose(selection, true);
+    }
+    function choose(index, restoring = false) {
+      if (answered) return;
+      answered = true;
+      const current = lessons[dayIndex].questions[questionIndex];
+      selection = index;
+      if (!restoring && index === current.answer) {
+        score += 1;
+      } else if (!restoring) {
+        const key = `${dayIndex}-${questionIndex}`;
+        const chosen = `${String.fromCharCode(65 + index)}. ${current.options[index]}`;
+        const correct = `${String.fromCharCode(65 + current.answer)}. ${current.options[current.answer]}`;
+        mistakes = mistakes.filter((item) => item.key !== key);
+        mistakes.push({
+          key,
+          day: `Day ${dayIndex + 1}`,
+          title: lessons[dayIndex].title,
+          question: current.q,
+          chosen,
+          correct,
+          tip: current.no
+        });
+      }
+      [...optionsEl.querySelectorAll(".option")].forEach((button, buttonIndex) => {
+        if (buttonIndex === current.answer) button.classList.add("correct");
+        if (buttonIndex === index && index !== current.answer) button.classList.add("wrong");
+      });
+      feedback.textContent = index === current.answer ? current.ok : current.no;
+      feedback.classList.add("show");
+      note.classList.add("show");
+      nextButton.hidden = false;
+      statusPill.textContent = index === current.answer ? "答对啦" : "已复习";
+      scoreLine.textContent = `本周目前答对 ${score} / ${totalQuestionsBefore(dayIndex) + questionIndex + 1} 题`;
+      save();
+      renderMistakes();
+    }
+    nextButton.addEventListener("click", () => {
+      if (!answered) return;
+      selection = -1;
+      questionIndex += 1;
+      if (questionIndex >= lessons[dayIndex].questions.length) {
+        dayIndex += 1;
+        questionIndex = 0;
+      }
+      save();
+      if (sessionLimit) {
+        sessionAnswered += 1;
+        if (sessionAnswered >= sessionLimit && dayIndex < lessons.length) {
+          showHome(`今天 ${sessionLimit} 题完成啦。进度已经存好，下次点“继续上次的小复习”就接着来。`);
+          return;
+        }
+      }
+      render();
+      document.querySelector(".phone").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    pauseButton.addEventListener("click", () => {
+      save();
+      showHome("已保存到这里。今天先收工也很好，英语不是一口吞完的。");
+    });
+    resetButton.addEventListener("click", () => {
+      dayIndex = 0;
+      questionIndex = 0;
+      score = 0;
+      selection = -1;
+      mistakes = [];
+      save();
+      showHome("已经从第 1 天重新开始。我们轻一点来，慢慢也会很远。");
+    });
+    clearMistakesButton.addEventListener("click", () => {
+      mistakes = [];
+      save();
+      renderMistakes();
+    });
+    continueButton.addEventListener("click", () => startQuiz(0));
+    miniSessionButton.addEventListener("click", () => startQuiz(5));
+    mistakeHomeButton.addEventListener("click", () => {
+      renderMistakes();
+      if (mistakes.length === 0) {
+        showHome("目前还没有错题，小本本空空的，心情亮亮的。");
+      } else {
+        mistakeBox.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    showHome();
+  </script>
+</body>
+</html>
